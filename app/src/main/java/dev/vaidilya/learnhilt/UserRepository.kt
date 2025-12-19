@@ -4,14 +4,24 @@ import android.util.Log
 import javax.inject.Inject
 
 
-//This is constructor injection
-//Where we are asking hilt to get me the logger object
-//then hilt will check if he can make the object of it
-//less it will show you the error
-class UserRepository @Inject constructor(private val loggerService:LoggerService){
+interface UserRepository{
+    fun saveUser(email: String, password: String)
+}
 
-    fun saveUser(email: String, password: String) {
-        loggerService.log("UserRepository"+"User saved with email: $email and password: $password")
+
+class UserFirebaseRepository @Inject constructor(private val loggerService:LoggerService):
+    UserRepository{
+
+    override fun saveUser(email: String, password: String) {
+        loggerService.log("UserRepository"+"User saved to Firebase with email: $email and password: $password")
+    }
+}
+
+
+class UserLocalRepository @Inject constructor(): UserRepository{
+
+    override fun saveUser(email: String, password: String) {
+        Log.d("UserRepository","User saved to local with email: $email and password: $password")
     }
 
 }

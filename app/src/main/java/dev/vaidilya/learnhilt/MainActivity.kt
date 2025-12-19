@@ -14,6 +14,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import dagger.hilt.android.AndroidEntryPoint
 import dev.vaidilya.learnhilt.ui.theme.LearnHiltTheme
 import javax.inject.Inject
+import javax.inject.Named
 
 
 @AndroidEntryPoint
@@ -22,6 +23,8 @@ class MainActivity : ComponentActivity() {
     //This is called as field injection
     //in this dagger will be responsible of making
     // the object of the userRepository
+//    @Named("firebase")
+    @UserLocalQualifier
     @Inject
     lateinit var userRepository: UserRepository
 
